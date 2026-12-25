@@ -1,0 +1,199 @@
+#collection-check, .cc-shortcut, #collection-review button, #collection-review select {
+  font: inherit;
+  background: var(--panel-2);
+  border: 1px solid #405672;
+  color: var(--text);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+#collection-check, .cc-shortcut, #collection-review #cc-print {
+  color: #c4e4ff;
+  border-color: #366897;
+  background: #193655;
+}
+#collection-check:disabled { opacity: .6; cursor: default; }
+#collection-check:enabled:hover, .cc-shortcut:hover, #collection-review button:hover {
+  border-color: var(--play);
+  color: white;
+}
+button.cc-shortcut { font-size: 11px; padding: 3px 8px; margin: 0 0 5px; }
+#collection-review {
+  width: min(1120px, 96vw);
+  height: min(960px, 94vh);
+  max-width: none;
+  max-height: none;
+  background: var(--bg-2);
+  color: var(--text);
+  border: 1px solid #3c5068;
+  padding: 0;
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  font: 14px/1.65 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  --muted: #a3b4c8;
+}
+#collection-review[open] { display: flex; flex-direction: column; }
+#collection-review::backdrop { background: rgba(3, 9, 16, .76); }
+.cc-toolbar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 13px;
+}
+.cc-toolbar h2 { margin: 0 auto 0 0; font-size: 18px; }
+#collection-review select { min-width: 0; max-width: 100%; padding: 7px 8px; }
+#cc-report { padding: 16px 24px 26px; overflow: auto; scrollbar-gutter: stable; }
+.cc-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.cc-conclusion {
+  background: #172e40;
+  border: 1px solid #28516e;
+  border-left: 4px solid #63befa;
+  border-radius: 7px;
+  padding: 14px 19px;
+}
+#cc-report h3 { font-size: 16px; line-height: 1.5; margin: 0 0 6px; }
+#cc-report .cc-conclusion h3 { color: #89ceff; font-size: 15px; }
+#cc-report h4 { margin: 3px 0 9px; font-size: 21px; line-height: 1.45; }
+#cc-report p { margin: 5px 0; }
+#cc-report strong { color: #ffce8d; }
+#cc-report .cc-hint { font-size: 13px; color: var(--muted); }
+#cc-report .cc-conclusion .cc-hint { margin: 9px 0 0; color: #b6c9dc; }
+.cc-section { margin-top: 20px; }
+.cc-table { overflow-x: auto; margin-top: 9px; }
+.cc-table table {
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cc-table td, .cc-table th {
+  text-align: right;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.cc-table th { background: var(--panel-2); font-weight: 500; color: #bfd0e4; }
+.cc-table th:first-child, .cc-table td:first-child { text-align: left; }
+.cc-table tr:hover { background: var(--panel); }
+.cc-round { white-space: nowrap; }
+.cc-round::before {
+  content: "";
+  display: inline-block;
+  width: .68em;
+  height: .68em;
+  border-radius: 50%;
+  background: var(--dot);
+  margin-right: 6px;
+}
+#collection-review .cc-line, #collection-review .cc-link {
+  padding: 0;
+  color: #8acbff;
+  background: none;
+  border: 0;
+  white-space: nowrap;
+  border-radius: 0;
+}
+#collection-review .cc-line:hover, #collection-review .cc-link:hover { text-decoration: underline; }
+.cc-notes { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.cc-notes summary { cursor: pointer; width: fit-content; }
+.cc-points summary { color: var(--play); }
+.cc-detail-round { margin-top: 14px; color: var(--text); }
+.cc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(295px, 31%);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.cc-plot {
+  position: relative;
+  min-height: 372px;
+  background-color: #0b151f;
+  background-image: radial-gradient(#223447 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.cc-plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.cc-plot canvas:active { cursor: grabbing; }
+.cc-views { position: absolute; left: 10px; top: 10px; display: flex; gap: 5px; font-size: 12px; }
+#collection-review .cc-views button { background: #132234dc; padding: 2px 9px; }
+.cc-legend, .cc-toggles { display: flex; flex-wrap: wrap; gap: 3px 16px; align-items: center; }
+.cc-legend { justify-content: space-between; margin: 6px 0 9px; }
+.cc-toggles label { white-space: nowrap; font-size: 13px; cursor: pointer; }
+.cc-toggles input { vertical-align: middle; margin: 0 6px 2px 0; accent-color: var(--accent); }
+.cc-grid aside { padding: 16px; min-width: 0; }
+.cc-grid aside select { width: 100%; }
+.cc-time { font-size: 13px; margin-top: 8px; }
+.cc-xyz { font-size: 16px; font-weight: 550; }
+.cc-pair { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.cc-ndi { font-size: 12px; }
+#cc-report .cc-point .cc-hint { margin-top: 13px; }
+@media (max-width: 995px) {
+  .cc-toolbar #cc-plan { order: 3; }
+}
+@media (max-width: 760px) {
+  .cc-grid { grid-template-columns: minmax(0, 1fr); }
+  .cc-toolbar, #cc-report { padding: 12px; }
+  .cc-toolbar h2 { font-size: 16px; }
+  #cc-report h4 { font-size: 18px; }
+  .cc-toolbar #cc-plan { width: 100%; order: 3; }
+  .cc-plot { min-height: 320px; }
+}
+@media print {
+  @page { size: A4; margin: 15mm 14mm; }
+  body:has(#collection-review[open]), html:has(#collection-review[open]) {
+    height: auto; background: white; overflow: visible;
+  }
+  body:has(#collection-review[open]) #app, .cc-toolbar > :not(h2), .cc-views,
+  .cc-toggles input, .cc-grid + .cc-hint { display: none !important; }
+  #collection-review[open] {
+    display: block;
+    position: static;
+    width: 100%; height: auto; margin: 0;
+    overflow: visible; box-shadow: none;
+    border: 0; border-radius: 0; font-size: 10pt;
+    --text: #132536; --line: #c8d2dd; --muted: #42576d;
+    --bg-2: white; --panel: white; --panel-2: white;
+  }
+  #collection-review::backdrop { background: transparent; }
+  .cc-toolbar, #cc-report { display: block; padding: 0; overflow: visible; }
+  .cc-toolbar { border: none; }
+  .cc-toolbar h2 { font-size: 17pt; }
+  .cc-conclusion { background: white; border-color: #346380; padding: 10px 14px; break-inside: avoid; }
+  #cc-report h4 { font-size: 14pt; }
+  .cc-section { margin-top: 12px; }
+  #cc-report h3 { font-size: 12pt; break-after: avoid; }
+  #cc-report .cc-conclusion h3, #cc-report strong, #cc-report .cc-conclusion .cc-hint,
+  #collection-review .cc-line, #collection-review .cc-link, #collection-review select, .cc-table th { color: #1b4868; }
+  #cc-report .cc-hint, .cc-notes, .cc-meta { font-size: 9pt; }
+  .cc-table { overflow: visible; }
+  .cc-table table { font-size: 9pt; }
+  .cc-table td, .cc-table th { padding: 4px 6px; }
+  .cc-section, tr { break-inside: avoid; }
+  .cc-notes:not([open]) { display: none; }
+  .cc-points summary, .cc-points > p { display: none; }
+  .cc-detail-round { break-before: page; margin: 0; }
+  .cc-detail-round td { padding: 2px 4px; }
+  .cc-detail-round table { font-size: 8.5pt; }
+  .cc-section:has(.cc-grid) { break-before: page; margin-top: 0; }
+  .cc-grid { grid-template-columns: minmax(0, 1fr) 240px; }
+  .cc-plot { min-height: 285px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cc-plot canvas { object-fit: contain; }
+  .cc-grid aside { padding: 8px; font-size: 9pt; line-height: 1.35; }
+  .cc-grid .cc-pair { padding: 4px 0; }
+  #cc-report .cc-point .cc-hint { margin: 6px 0 3px; font-size: 8.5pt; }
+  #collection-review .cc-grid select { appearance: none; border: 0; padding: 0; font-weight: 700; }
+  .cc-round::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cc-pair, .cc-time, .cc-xyz { font-size: 9pt; }
+}
+#cc-plan { max-width: min(45vw, 540px); text-overflow: ellipsis; }
+.cc-table td:last-child { white-space: nowrap; }
+@media (max-width: 760px) {
+  #cc-plan { max-width: 100%; }
+  .cc-grid aside { padding: 12px; }
+}

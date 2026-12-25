@@ -1,0 +1,12 @@
+samples/
+data/
+__pycache__/
+.venv/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+.env
+*.log
+log_file_*.txt
+*.pdf

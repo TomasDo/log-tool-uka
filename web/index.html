@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carme 日志分析</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/consistency.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <header class="side-head">
+        <div class="brand">
+          <span class="logo">UKA</span>
+          <div>
+            <h1>Carme 日志分析</h1>
+            <p class="sub">单髁 · 手术与设备时间轴</p>
+          </div>
+        </div>
+        <label class="upload-btn">
+          导入日志
+          <input id="file-input" type="file" multiple accept=".txt,.log,text/plain" />
+        </label>
+        <p id="upload-status" class="hint"></p>
+      </header>
+      <ul id="file-list"></ul>
+      <footer class="side-foot">
+        <button id="reload-spec" type="button">重新加载规则</button>
+        <span id="spec-info"></span>
+      </footer>
+    </aside>
+    <main id="main">
+      <div id="empty-state">
+        <svg width="92" height="68" viewBox="0 0 92 68" aria-hidden="true"><g fill="currentColor"><rect x="3" y="9" width="42" height="10" rx="3"/><rect x="49" y="9" width="40" height="10" rx="3"/><rect x="3" y="27" width="22" height="10" rx="3"/><rect x="29" y="27" width="36" height="10" rx="3"/><rect x="17" y="45" width="54" height="10" rx="3"/></g><path d="M40 2v62" stroke="#76e1dd" stroke-width="3"/><path d="M33 2h14l-7 9z" fill="#76e1dd"/></svg>
+        <h2>导入 Carme 手术日志</h2>
+        <p>从左侧选择日志，或将文件拖入此处。支持整秒和毫秒格式的 .txt 与 .log 文件。</p>
+      </div>
+      <section id="timeline-wrap" hidden>
+        <header id="tl-head">
+          <div>
+            <h2 id="tl-title"></h2>
+            <p id="tl-meta"></p>
+          </div>
+          <div id="counts"></div>
+        </header>
+        <div id="tl-toolbar">
+          <button id="collection-check" type="button" aria-haspopup="dialog" aria-controls="collection-review" disabled>采集点检查</button>
+          <div class="search-box">
+            <select id="search-scope" aria-label="搜索范围">
+              <option value="raw">全部原文</option>
+              <option value="event">事件与说明</option>
+              <option value="plan">方案编号</option>
+              <option value="run">融合编号</option>
+              <option value="phase">当前阶段</option>
+              <option value="motion">运动阶段</option>
+              <option value="next">下一阶段</option>
+              <option value="stage">输入环节</option>
+              <option value="ts">按键时间戳</option>
+            </select>
+            <input id="search-log" type="search" aria-label="搜索日志" placeholder="搜索全文件，含隐藏行" />
+            <button id="search-prev" type="button" title="Shift + Enter">上一处</button>
+            <button id="search-next" type="button" title="Enter">下一处</button>
+          </div>
+          <button id="prev-anomaly" type="button">上一异常</button>
+          <button id="next-anomaly" type="button">下一异常</button>
+          <button id="next-deviation" type="button">下一超限</button>
+          <label><input type="checkbox" id="tog-noise" /> 显示噪声</label>
+          <label><input type="checkbox" id="tog-all" /> 显示全部</label>
+        </div>
+        <div id="line-info">
+          <span id="return-count"></span>
+          <span id="search-result" role="status"></span>
+          <span id="play-info"></span>
+        </div>
+        <details id="event-details">
+          <summary id="event-title">选择日志行查看原文与依据</summary>
+          <pre id="event-detail"></pre>
+        </details>
+        <div id="workspace">
+          <div id="term-wrap">
+            <div id="term"></div>
+            <button id="btn-follow" type="button" hidden>跟随播放头</button>
+          </div>
+          <div id="split" title="拖动调整高度"></div>
+          <div id="nle">
+            <div id="nle-tools">
+              <button type="button" id="btn-zoom-out" title="缩小">−</button>
+              <button type="button" id="btn-zoom-in" title="放大">+</button>
+              <button type="button" id="btn-zoom-fit">适应窗口</button>
+              <span id="nle-hint">拖动平移轨道 · 点选跳转 · 按钮缩放</span>
+            </div>
+            <div id="nle-main">
+              <canvas id="overview"></canvas>
+              <div id="track-scroll">
+                <div id="nle-labels"></div>
+                <canvas id="nle-canvas"></canvas>
+              </div>
+              <aside id="nle-legend"></aside>
+            </div>
+            <section id="plan-summary-wrap" hidden>
+              <h3>方案汇总 · 按日志证据显示，点击可定位原文</h3>
+              <div id="plan-summary"></div>
+            </section>
+            <div id="nle-tip" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/consistency.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
